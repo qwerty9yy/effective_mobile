@@ -1,7 +1,11 @@
 FROM python:3.11.9-slim
 
-WORKDIR /app
+RUN useradd -m appuser
 
+WORKDIR /app
 COPY . .
+
+RUN chown -R appuser:appuser /app
+USER appuser
 
 CMD ["python", "app.py"]
