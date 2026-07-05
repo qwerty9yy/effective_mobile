@@ -8,7 +8,7 @@ app = FastAPI(
 
 @app.get("/api/hello", tags=["API"])
 async def hello():
-    return {"text": "Hello from Effective Mobile! (FastAPI Version)"}
+    return {"text": "Hello from Effective Mobile!"}
 
 @app.get("/health", tags=["System"])
 async def health_check():
