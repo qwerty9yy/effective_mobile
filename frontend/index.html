@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Effective Mobile</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            
+            background-color: #121212; 
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        #message-box {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="message-box">Загрузка...</div>
+
+    <script>
+        fetch('/api/hello')
+            .then(response => response.json()) 
+            .then(data => {
+                document.getElementById('message-box').innerText = data.text;
+            })
+            .catch(error => {
+                document.getElementById('message-box').innerText = "Ошибка соединения с сервером";
+            });
+    </script>
+
+</body>
+</html>
