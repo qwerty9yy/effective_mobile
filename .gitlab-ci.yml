@@ -1,0 +1,42 @@
+docker:24.0.5
+
+stages:
+  - build
+  - test
+  - deploy
+
+build-job:
+  stage: build
+  script:
+    - echo "Сборка образа Backend..."
+    - docker build -t effective_mobile_backend ./backend
+    - echo "Сборка образа Nginx..."
+    - docker build -f ./nginx/Dockerfile -t effective_mobile_nginx .
+  only:
+    - pro-version
+
+test-job:
+  stage: test
+  script:
+    - echo "Проверка работоспособности образов..."
+    - docker run --rm effective_mobile_backend python -c "print('Backend готов к запуску!')"
+    - docker run --rm effective_mobile_nginx nginx -v
+  only:
+    - pro-version
+
+deploy-job:
+  stage: deploy
+  script:
+    - echo "Очищаем старые <none> образы, чтобы не забить диск сервера..."
+    - docker image prune -f --filter "until=2h" || true
+
+    - echo "Разворачиваем проект через docker compose..."
+    - docker compose down || true
+    - docker compose up -d --build
+
+    - echo "Ждем запуска контейнеров..."
+    - sleep 10
+    - docker compose ps
+  only:
+    - pro-version
+  when: on_success
